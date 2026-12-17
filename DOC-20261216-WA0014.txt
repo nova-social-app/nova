@@ -1,0 +1,49 @@
+ARCHIVE: NOVA_RELEASE_CANDIDATE.zip
+a1cec3abdf568ec1e11809b0cb6a8ab247071e320afaf8924b3e441343e93207  /mnt/user-data/outputs/NOVA_RELEASE_CANDIDATE.zip
+Extracted clean to /tmp/final/nova; v22.23.5
+
+######## bash scripts/verify-offline.sh (TypeScript resolvable via NODE_PATH) ########
+    [npm --workspace=@nova/shared run test] # tests 77
+    [npm --workspace=@nova/shared run test] # pass 77
+    [npm --workspace=@nova/shared run test] # fail 0
+    [npm --workspace=@nova/mobile run test] # tests 151
+    [npm --workspace=@nova/mobile run test] # pass 151
+    [npm --workspace=@nova/mobile run test] # fail 0
+    [npm --workspace=@nova/admin run test] # tests 12
+    [npm --workspace=@nova/admin run test] # pass 12
+    [npm --workspace=@nova/admin run test] # fail 0
+
+================ RESULT ================
+PASS exit=0   node scripts/audit-deps.mjs
+PASS exit=0   node scripts/audit-sql.mjs --json (no HIGH)
+PASS exit=0   node scripts/audit-routes.mjs
+PASS exit=0   npm --workspace=@nova/shared run test
+PASS exit=0   npm --workspace=@nova/mobile run test
+PASS exit=0   npm --workspace=@nova/admin run test
+PASS exit=0   asset extraction is reproducible (95 files)
+NOT RUN here (need registry/DB/device): npm ci, npm run typecheck, npm run build:admin, expo start, EAS/Android build, npm audit, supabase db reset, supabase/tests/*.sql
+exit=0
+
+######## npm test (root script) WITHOUT typescript on the path: Node built-in fallback ########
+# tests 77
+# pass 77
+# fail 0
+# tests 151
+# pass 151
+# fail 0
+# tests 12
+# pass 12
+# fail 0
+exit=0
+
+######## npm test with Node built-in .ts support disabled (+ typescript via NODE_PATH) ########
+# tests 77
+# pass 77
+# fail 0
+# tests 151
+# pass 151
+# fail 0
+# tests 12
+# pass 12
+# fail 0
+exit=0
